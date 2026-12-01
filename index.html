@@ -8,12 +8,12 @@
   <meta name="robots" content="index, follow">
   <title>Precisa Consultoria | Licitações Públicas com Estratégia</title>
 
-  <!-- Canonical (URL a ser confirmada pelo cliente) -->
-  <link rel="canonical" href="https://precisaconsultoria.com.br/">
+  <!-- Canonical -->
+  <link rel="canonical" href="https://www.precisalicitacao.com.br/">
 
   <!-- Open Graph -->
   <meta property="og:type" content="website">
-  <meta property="og:url" content="https://precisaconsultoria.com.br/">
+  <meta property="og:url" content="https://www.precisalicitacao.com.br/">
   <meta property="og:title" content="Precisa Consultoria | Licitações Públicas com Estratégia">
   <meta property="og:description" content="Apoio estratégico e segurança jurídica para empresas participarem de licitações públicas em todo o Brasil.">
   <meta property="og:image" content="https://i.imgur.com/0btdxx0.png">
@@ -26,19 +26,19 @@
   <meta name="twitter:description" content="Apoio estratégico e segurança jurídica para empresas participarem de licitações públicas em todo o Brasil.">
   <meta name="twitter:image" content="https://i.imgur.com/0btdxx0.png">
 
-  <!-- Preconnect para otimização de carregamento -->
+  <!-- Preconnect -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preconnect" href="https://cdnjs.cloudflare.com">
   <link rel="preconnect" href="https://i.imgur.com">
 
-  <!-- Fontes com display=swap para evitar FOIT -->
+  <!-- Fontes -->
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
 
-  <!-- Font Awesome otimizado -->
+  <!-- Font Awesome -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
 
-  <!-- Dados Estruturados (Schema.org) -->
+  <!-- Schema.org -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -54,7 +54,7 @@
       "addressCountry": "BR"
     },
     "sameAs": [
-      "https://www.linkedin.com/company/precisalicitacao/"
+      "https://www.linkedin.com/company/precisa-adm/"
     ]
   }
   </script>
@@ -288,12 +288,12 @@
       position: fixed;
       top: 0;
       right: 0;
-      width: 85vw;
-      max-width: 320px;
+      width: 100%;
+      max-width: 420px;
       height: 100%;
       background: var(--branco);
       z-index: 1101;
-      padding: 24px;
+      padding: 28px;
       transform: translateX(100%);
       visibility: hidden;
       transition: transform 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94), visibility 0.4s;
@@ -301,6 +301,7 @@
       display: flex;
       flex-direction: column;
       overflow-y: auto;
+      overflow-x: hidden;
       overscroll-behavior: contain;
     }
 
@@ -317,11 +318,22 @@
       margin-bottom: 28px;
       padding-bottom: 16px;
       border-bottom: 1px solid var(--prata-claro);
+      min-width: 0;
+    }
+
+    .modal-header h2 {
+      font-size: 22px;
+      margin: 0;
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
     }
 
     .btn-fechar-menu, .btn-fechar-modal {
       width: 36px;
       height: 36px;
+      min-width: 36px;
       background: var(--prata-claro);
       border: none;
       border-radius: 50%;
@@ -374,8 +386,6 @@
 
     .mobile-nav .btn-contato-mobile:hover { background: var(--azul-escuro); }
 
-    .modal-header h2 { font-size: 22px; }
-
     .modal > p {
       color: var(--prata-escuro);
       margin-bottom: 24px;
@@ -394,6 +404,8 @@
       transition: all 0.3s;
       border-left: 3px solid transparent;
       text-decoration: none;
+      min-width: 0;
+      width: 100%;
     }
 
     .contato-item:hover {
@@ -405,6 +417,7 @@
     .contato-icon {
       width: 42px;
       height: 42px;
+      min-width: 42px;
       background: var(--gradiente-principal);
       color: var(--branco);
       border-radius: 10px;
@@ -415,7 +428,11 @@
       flex-shrink: 0;
     }
 
-    .contato-texto { min-width: 0; }
+    .contato-texto {
+      min-width: 0;
+      flex: 1;
+      overflow: hidden;
+    }
 
     .contato-texto .titulo-modal {
       color: var(--azul-destaque);
@@ -424,6 +441,7 @@
       letter-spacing: 1px;
       margin-bottom: 4px;
       font-weight: 700;
+      font-family: 'Inter', sans-serif;
     }
 
     .contato-texto p, .contato-texto span {
@@ -432,7 +450,10 @@
       font-size: 14px;
       display: block;
       word-break: break-word;
-      white-space: nowrap;
+      overflow-wrap: break-word;
+      hyphens: auto;
+      min-width: 0;
+      max-width: 100%;
     }
 
     /* ===== HERO ===== */
@@ -1110,7 +1131,6 @@
 
     .faq-item:hover { box-shadow: var(--sombra-sm); }
 
-    /* Button nativo com reset de estilos para manter aparência idêntica */
     .faq-pergunta {
       width: 100%;
       padding: 24px 28px;
@@ -1141,6 +1161,7 @@
     .faq-icon {
       width: 32px;
       height: 32px;
+      min-width: 32px;
       background: var(--prata-claro);
       border-radius: 50%;
       display: flex;
@@ -1608,6 +1629,10 @@
       .footer-coluna ul a { font-size: 14px; }
       .footer-contato-item { font-size: 14px; }
       .footer-bottom { font-size: 13px; }
+      .modal {
+        max-width: 100%;
+        width: 100%;
+      }
     }
 
     @media (max-width: 360px) {
@@ -2157,7 +2182,7 @@
             <span>CNPJ: 03.662.765/0001-85<br>Fundada em 2000</span>
           </div>
           <div>
-            <a href="https://www.linkedin.com/company/precisalicitacao/" target="_blank" rel="noopener" class="footer-linkedin" aria-label="Siga a Precisa Consultoria no LinkedIn">
+            <a href="https://www.linkedin.com/company/precisa-adm/" target="_blank" rel="noopener" class="footer-linkedin" aria-label="Siga a Precisa Consultoria no LinkedIn">
               <i class="fab fa-linkedin-in" aria-hidden="true"></i> Siga-nos no LinkedIn
             </a>
           </div>
@@ -2229,7 +2254,6 @@
       });
     }
 
-    // Delegação de eventos para os botões do FAQ (substitui onclick inline)
     const containerFaq = document.querySelector('.faq-container');
     if (containerFaq) {
       containerFaq.addEventListener('click', function (e) {
